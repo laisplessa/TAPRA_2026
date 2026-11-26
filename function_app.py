@@ -1,9 +1,3 @@
-# Register this blueprint by adding the following line of code
-# to your entry point file.
-# app.register_functions(function)
-#
-# Please refer to https://aka.ms/azure-functions-python-blueprints
-
 import base64
 import datetime as dt
 import decimal
@@ -24,6 +18,10 @@ SOURCE_NAME = "itsm"
 SOURCE_SCHEMA = "itsm"
 BRONZE_CONTAINER = "bronze"
 FETCH_BATCH_SIZE = 5000
+
+# Agendamentos (CRON: seg min hora dia mes dia_semana), em UTC.
+# Extracao para o bronze: todo dia as 05:00 UTC (02:00 de Brasilia).
+BRONZE_SCHEDULE = "0 0 5 * * *"
 
 # Ordem de carga no banco de destino respeitando as chaves estrangeiras:
 # primeiro os cadastros ("pais"), depois as tabelas que dependem deles.
@@ -262,7 +260,7 @@ def load_destination() -> None:
 
 
 @app.timer_trigger(
-    schedule="0 * * * * *",
+    schedule=BRONZE_SCHEDULE,
     arg_name="myTimer",
     run_on_startup=False,
     use_monitor=False,
@@ -272,7 +270,7 @@ def extract_chamado(myTimer: func.TimerRequest) -> None:
 
 
 @app.timer_trigger(
-    schedule="0 * * * * *",
+    schedule=BRONZE_SCHEDULE,
     arg_name="myTimer",
     run_on_startup=False,
     use_monitor=False,
@@ -282,7 +280,7 @@ def extract_analista(myTimer: func.TimerRequest) -> None:
 
 
 @app.timer_trigger(
-    schedule="0 * * * * *",
+    schedule=BRONZE_SCHEDULE,
     arg_name="myTimer",
     run_on_startup=False,
     use_monitor=False,
@@ -292,7 +290,7 @@ def extract_categoria(myTimer: func.TimerRequest) -> None:
 
 
 @app.timer_trigger(
-    schedule="0 * * * * *",
+    schedule=BRONZE_SCHEDULE,
     arg_name="myTimer",
     run_on_startup=False,
     use_monitor=False,
@@ -302,7 +300,7 @@ def extract_chamado_sla(myTimer: func.TimerRequest) -> None:
 
 
 @app.timer_trigger(
-    schedule="0 * * * * *",
+    schedule=BRONZE_SCHEDULE,
     arg_name="myTimer",
     run_on_startup=False,
     use_monitor=False,
@@ -312,7 +310,7 @@ def extract_chamado_status_historico(myTimer: func.TimerRequest) -> None:
 
 
 @app.timer_trigger(
-    schedule="0 * * * * *",
+    schedule=BRONZE_SCHEDULE,
     arg_name="myTimer",
     run_on_startup=False,
     use_monitor=False,
@@ -322,7 +320,7 @@ def extract_cliente_organizacao(myTimer: func.TimerRequest) -> None:
 
 
 @app.timer_trigger(
-    schedule="0 * * * * *",
+    schedule=BRONZE_SCHEDULE,
     arg_name="myTimer",
     run_on_startup=False,
     use_monitor=False,
@@ -332,7 +330,7 @@ def extract_csat_avaliacao(myTimer: func.TimerRequest) -> None:
 
 
 @app.timer_trigger(
-    schedule="0 * * * * *",
+    schedule=BRONZE_SCHEDULE,
     arg_name="myTimer",
     run_on_startup=False,
     use_monitor=False,
@@ -342,7 +340,7 @@ def extract_fila(myTimer: func.TimerRequest) -> None:
 
 
 @app.timer_trigger(
-    schedule="0 * * * * *",
+    schedule=BRONZE_SCHEDULE,
     arg_name="myTimer",
     run_on_startup=False,
     use_monitor=False,
@@ -352,7 +350,7 @@ def extract_sla(myTimer: func.TimerRequest) -> None:
 
 
 @app.timer_trigger(
-    schedule="0 * * * * *",
+    schedule=BRONZE_SCHEDULE,
     arg_name="myTimer",
     run_on_startup=False,
     use_monitor=False,
